@@ -14,8 +14,8 @@
  * limitations under the License.
  */
 
-#ifndef __CUTILS_QTAGUID_H
-#define __CUTILS_QTAGUID_H
+#ifndef __LEGACY_QTAGUID_H
+#define __LEGACY_QTAGUID_H
 
 #include <stdint.h>
 #include <sys/types.h>
@@ -30,19 +30,19 @@ extern "C" {
  * by calling qtaguid_untagSocket() before closing it, otherwise the qtaguid
  * module will keep a reference to it even after close.
  */
-extern int qtaguid_tagSocket(int sockfd, int tag, uid_t uid);
+extern int legacy_tagSocket(int sockfd, int tag, uid_t uid);
 
 /*
  * Untag a network socket before closing.
  */
-extern int qtaguid_untagSocket(int sockfd);
+extern int legacy_untagSocket(int sockfd);
 
 /*
  * For the given uid, switch counter sets.
  * The kernel only keeps a limited number of sets.
  * 2 for now.
  */
-extern int qtaguid_setCounterSet(int counterSetNum, uid_t uid);
+extern int legacy_setCounterSet(int counterSetNum, uid_t uid);
 
 /*
  * Delete all tag info that relates to the given tag an uid.
@@ -53,16 +53,10 @@ extern int qtaguid_setCounterSet(int counterSetNum, uid_t uid);
  * Unless it is part of the happy AID_NET_BW_ACCT group.
  * In which case it can clobber everything.
  */
-extern int qtaguid_deleteTagData(int tag, uid_t uid);
-
-/*
- * Enable/disable qtaguid functionnality at a lower level.
- * When pacified, the kernel will accept commands but do nothing.
- */
-extern int qtaguid_setPacifier(int on);
+extern int legacy_deleteTagData(int tag, uid_t uid);
 
 #ifdef __cplusplus
 }
 #endif
 
-#endif /* __CUTILS_QTAG_UID_H */
+#endif /* __LEGACY_QTAGUID_H */
